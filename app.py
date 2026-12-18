@@ -16,7 +16,10 @@ st.set_page_config(page_title="Matchmaking dashboard", page_icon="💍", layout=
 st.html(Path(__file__).with_name("dashboard.css"))
 data_menu, page = header()
 
-sample = Path(__file__).parent / "matchmaking-main" / "data" / "Marriage_Data.xlsx"
+root = Path(__file__).resolve().parent
+sample = root / "Marriage_Data.xlsx"
+if not sample.is_file():
+    sample = root / "matchmaking-main" / "data" / "Marriage_Data.xlsx"
 with data_menu:
     st.markdown("**Data source**")
     uploaded = st.file_uploader("Upload a CSV or Excel workbook", type=["csv", "xlsx", "xls"])
